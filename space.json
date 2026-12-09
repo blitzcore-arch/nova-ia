@@ -1,0 +1,9 @@
+{
+  "description": "A server-backed version of the Nova IA assistant web app, with a presentation page, a living mascot, a Muse-like chat with a left sidebar and settings where each user enters their own AI provider API key and the app's server calls the provider so the chat answers through that key without browser CORS blocks.",
+  "entry": "client/dist/index.html",
+  "managedCronJobs": [],
+  "name": "Nova IA com Servidor",
+  "platformVersion": 31,
+  "runtime": "typescript",
+  "slug": "nova-ia-com-servidor"
+}
