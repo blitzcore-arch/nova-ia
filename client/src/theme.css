@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Public+Sans:ital,wght@0,400..800;1,400..700&family=JetBrains+Mono:wght@400;600&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-display: "Bricolage Grotesque", "Public Sans", system-ui, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #fbf5ec;
+  --bg-soft: #f6ecdc;
+  --surface: #fffdf9;
+  --surface-2: #f3e9da;
+  --text: #2b2015;
+  --dim: #7a6a58;
+  --border: #e7dac4;
+  --accent: #e8930c;
+  --accent-strong: #c77400;
+  --accent-soft: #fdeeda;
+  --teal: #0e7c86;
+  --teal-soft: #e2f2f3;
+  --danger: #b3372a;
+  --ok: #2e7d46;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1d1712;
+  --bg-soft: #241c15;
+  --surface: #2a211a;
+  --surface-2: #352a20;
+  --text: #f5ecdf;
+  --dim: #b3a28c;
+  --border: #463829;
+  --accent: #f5a623;
+  --accent-strong: #ffb63d;
+  --accent-soft: #423214;
+  --teal: #3fb6c0;
+  --teal-soft: #17393d;
+  --danger: #ff8a7a;
+  --ok: #7bc98f;
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display { font-family: var(--font-display); }
+
+/* ---------------------------------------------------------- mascote viva */
+/* A animação é na imagem da mascote em si (respiração com squash & stretch,
+   flutuação e balanço), não só na moldura ao redor. */
+@keyframes nova-breathe {
+  0%, 100% { transform: scale(1, 1) translateY(0) rotate(0deg); }
+  30% { transform: scale(1.025, 0.975) translateY(2px) rotate(-0.6deg); }
+  55% { transform: scale(0.99, 1.02) translateY(-7px) rotate(0.8deg); }
+  78% { transform: scale(1.012, 0.99) translateY(-2px) rotate(-0.3deg); }
+}
+@keyframes nova-blink {
+  0%, 91%, 98%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.92); }
+}
+@keyframes nova-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes nova-sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(40deg); }
+}
+@keyframes nova-poke {
+  0% { transform: scale(1, 1) rotate(0deg); }
+  25% { transform: scale(1.12, 0.82) rotate(-3deg); }
+  55% { transform: scale(0.94, 1.1) rotate(2.5deg); }
+  80% { transform: scale(1.04, 0.97) rotate(-1deg); }
+  100% { transform: scale(1, 1) rotate(0deg); }
+}
+@keyframes nova-think {
+  0%, 100% { transform: rotate(-2.5deg) translateY(0); }
+  50% { transform: rotate(2.5deg) translateY(-4px); }
+}
+.mascot-alive {
+  animation: nova-breathe 5.2s ease-in-out infinite, nova-blink 4.7s ease-in-out infinite;
+  transform-origin: 50% 88%;
+  will-change: transform;
+}
+.mascot-poke { animation: nova-poke 0.62s ease-in-out 1; }
+.mascot-thinking { animation: nova-think 1.15s ease-in-out infinite; transform-origin: 50% 85%; }
+
+/* Humores da mascote: comemora pulando quando algo dá certo (arquivo
+   pronto, site publicado, imagem criada) e cochila, com os Zzz subindo,
+   quando o app fica um tempo parado sem ninguém falar com ela. */
+@keyframes nova-celebrate {
+  0%, 100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+  22% { transform: translateY(-13%) scale(0.94, 1.07) rotate(-3deg); }
+  45% { transform: translateY(0) scale(1.09, 0.9) rotate(2deg); }
+  65% { transform: translateY(-8%) scale(0.97, 1.04) rotate(-1.5deg); }
+  82% { transform: translateY(0) scale(1.03, 0.97) rotate(0.5deg); }
+}
+.mascot-celebrate { animation: nova-celebrate 0.9s ease-in-out 3; transform-origin: 50% 90%; }
+@keyframes nova-sleep-sway {
+  0%, 100% { transform: rotate(-2.5deg) translateY(1px) scale(1, 0.99); filter: saturate(0.75) brightness(0.96); }
+  50% { transform: rotate(2deg) translateY(-1px) scale(0.99, 1); filter: saturate(0.7) brightness(0.94); }
+}
+.mascot-sleep { animation: nova-sleep-sway 4.6s ease-in-out infinite; transform-origin: 50% 88%; }
+@keyframes nova-zzz {
+  0% { opacity: 0; transform: translateY(4px) rotate(-6deg) scale(0.8); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-14px) rotate(8deg) scale(1.1); }
+}
+.mascot-zzz { animation: nova-zzz 3s ease-in-out infinite; }
+.mascot-zzz-2 { animation: nova-zzz 3s ease-in-out 0.7s infinite; }
+.mascot-zzz-3 { animation: nova-zzz 3s ease-in-out 1.4s infinite; }
+.mascot-bob { animation: nova-bob 2.6s ease-in-out infinite; }
+.mascot-still { animation: none !important; }
+.mascot-sparkle { animation: nova-sparkle 2.8s ease-in-out infinite; }
+.mascot-sparkle-2 { animation: nova-sparkle 3.6s ease-in-out 0.9s infinite; }
+
+/* ------------------------------------------------------------- chat bits */
+@keyframes nova-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dot { animation: nova-dot 1.1s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+.msg-body { font-size: calc(1rem * var(--chat-scale, 1)); line-height: 1.65; overflow-wrap: anywhere; }
+.msg-body p { margin: 0 0 0.65em; }
+.msg-body p:last-child { margin-bottom: 0; }
+.msg-body ul, .msg-body ol { margin: 0.3em 0 0.75em; padding-left: 1.35em; }
+.msg-body ul { list-style: disc; }
+.msg-body ol { list-style: decimal; }
+.msg-body li { margin: 0.18em 0; }
+.msg-body h3, .msg-body h4, .msg-body h5 { font-family: var(--font-display); font-weight: 700; margin: 0.9em 0 0.4em; }
+.msg-body h3 { font-size: 1.18em; }
+.msg-body h4 { font-size: 1.06em; }
+.msg-body code {
+  font-family: var(--font-mono); font-size: 0.86em;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 0.08em 0.36em;
+}
+.msg-body pre {
+  background: #241a10; color: #f7ead2; border-radius: 12px;
+  padding: 12px 14px; margin: 0.6em 0 0.85em; overflow-x: auto;
+}
+:root[data-theme="dark"] .msg-body pre { background: #171008; }
+.msg-body pre code { background: transparent; border: 0; padding: 0; color: inherit; font-size: 0.85em; line-height: 1.55; }
+.msg-body a { color: var(--teal); text-decoration: underline; text-underline-offset: 2px; }
+.msg-body strong { font-weight: 700; }
+.msg-body blockquote { border-left: 3px solid var(--accent); padding-left: 0.8em; margin: 0.5em 0; color: var(--dim); }
+
+/* --------------------------------- criando imagem (estilo ChatGPT) */
+/* Grade de pontinhos pulsando em onda dentro de um quadro quadrado,
+   brilho suave passeando por trás, selo de porcentagem embaixo e a
+   imagem pronta se revelando do borrado para o nítido. */
+@keyframes nova-dotwave {
+  0%, 100% { opacity: 0.16; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+.img-dot {
+  animation: nova-dotwave 2.6s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+@keyframes nova-img-glow {
+  0% { transform: translate(-28%, -18%) scale(1); opacity: 0.55; }
+  50% { transform: translate(32%, 24%) scale(1.25); opacity: 0.9; }
+  100% { transform: translate(-28%, -18%) scale(1); opacity: 0.55; }
+}
+.img-glow {
+  position: absolute;
+  width: 65%;
+  height: 65%;
+  left: 18%;
+  top: 12%;
+  border-radius: 9999px;
+  filter: blur(46px);
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 34%, transparent) 0%, transparent 70%);
+  animation: nova-img-glow 7s ease-in-out infinite;
+}
+@keyframes nova-img-reveal {
+  0% { opacity: 0; filter: blur(18px) saturate(1.35); transform: scale(1.035); }
+  100% { opacity: 1; filter: blur(0) saturate(1); transform: scale(1); }
+}
+.img-reveal { animation: nova-img-reveal 0.9s ease-out both; }
+@keyframes nova-status-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.img-status-in { animation: nova-status-in 0.45s ease-out both; }
+
+/* --------------------------------- criando arquivo (a folha se escreve) */
+/* Uma folha de papel com a ponta dobrada que vai se escrevendo sozinha:
+   as linhas nascem uma a uma com um cursor piscando no fim da linha atual,
+   as células da planilha se preenchem em sequência, e o cartão do arquivo
+   pronto "pousa" na conversa com um leve desdobrar. */
+@keyframes nova-caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.file-caret {
+  animation: nova-caret-blink 0.85s step-end infinite;
+  will-change: opacity;
+}
+@keyframes nova-file-in {
+  0% { opacity: 0; transform: translateY(10px) scale(0.96) rotate(-0.6deg); }
+  60% { opacity: 1; transform: translateY(-2px) scale(1.01) rotate(0.2deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+.file-reveal { animation: nova-file-in 0.6s ease-out both; transform-origin: 12% 0; }
+@keyframes nova-sheet-sway {
+  0%, 100% { transform: rotate(-1.6deg) translateY(0); }
+  50% { transform: rotate(-1.1deg) translateY(-3px); }
+}
+.file-sheet-back { animation: nova-sheet-sway 5s ease-in-out infinite; }
+
+/* --------------------------------- programando (o editor se digita) */
+/* Uma janelinha de editor escura que vai se digitando sozinha: as linhas
+   de código nascem caractere a caractere com destaque de sintaxe, o número
+   da linha atual acende, um cursor em bloco pisca no ponto da digitação,
+   a barra de status mostra Ln/Col de verdade (do ponto digitado) e as
+   verificações ✓ sintaxe / ✓ lógica acendem conforme avança. Quando a
+   resposta chega, o balão pousa com um leve brilho de "código pronto". */
+@keyframes nova-code-caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.code-caret {
+  animation: nova-code-caret 0.85s step-end infinite;
+  will-change: opacity;
+}
+@keyframes nova-code-in {
+  0% { opacity: 0; transform: translateY(8px); box-shadow: 0 0 0 0 transparent; }
+  55% { opacity: 1; transform: translateY(-1px); box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 35%, transparent); }
+  100% { opacity: 1; transform: translateY(0); box-shadow: 0 0 0 0 transparent; }
+}
+.code-reveal { animation: nova-code-in 0.7s ease-out both; }
+@keyframes nova-code-scan {
+  0% { transform: translateY(-110%); opacity: 0; }
+  18% { opacity: 0.5; }
+  82% { opacity: 0.5; }
+  100% { transform: translateY(1100%); opacity: 0; }
+}
+.code-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 9%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 13%, transparent), transparent);
+  animation: nova-code-scan 4.6s ease-in-out infinite;
+}
+@keyframes nova-code-check-in {
+  from { opacity: 0; transform: translateX(-5px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.code-check-in { animation: nova-code-check-in 0.4s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-alive, .mascot-bob, .mascot-thinking, .mascot-celebrate, .mascot-sleep,
+  .mascot-zzz, .mascot-zzz-2, .mascot-zzz-3,
+  .mascot-sparkle, .mascot-sparkle-2, .typing-dot,
+  .img-dot, .img-glow, .img-reveal, .img-status-in,
+  .file-caret, .file-reveal, .file-sheet-back,
+  .code-caret, .code-reveal, .code-scan, .code-check-in {
+    animation: none !important;
+  }
+}
